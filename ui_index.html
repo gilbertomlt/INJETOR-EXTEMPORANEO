@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Injetor NFC-e Extemporânea (COD_SIT=01) — SPED EFD ICMS/IPI</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dce2ec;
+      --border-strong: #c2cddc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f4c81;
+      --primary-hover: #0b3961;
+      --primary-soft: #eaf2fa;
+      --success: #0f766e;
+      --success-soft: #e6f7f5;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .topbar {
+      background: #0b2540;
+      color: #f8fafc;
+      padding: 14px 24px;
+      border-block-end: 3px solid #1d70b8;
+    }
+
+    .topbar-inner {
+      max-inline-size: 1360px;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-sub {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-block-start: 2px;
+    }
+
+    .badge-rule {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      max-inline-size: 1360px;
+      margin-inline: auto;
+      padding: 20px 24px 48px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-block-end: 14px;
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      inline-size: 26px;
+      block-size: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 7px;
+      padding: 8px 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 120ms ease, border-color 120ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #0c5e58;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: transparent;
+      padding: 6px 10px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .input-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-block-end: 10px;
+    }
+
+    input[type="text"],
+    select {
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
+    }
+
+    .path-input {
+      flex: 1 1 360px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-block-start: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .pill-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfd7ed;
+    }
+
+    .pill-btn:hover {
+      background: #dbeafe;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-block-start: 14px;
+    }
+
+    .meta-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .meta-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-block-start: 3px;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .meta-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-block-start: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      padding: 16px;
+      text-align: center;
+      transition: border-color 120ms ease, background 120ms ease;
+      margin-block-start: 10px;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-block: 14px;
+    }
+
+    .kpi-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      background: #fff;
+    }
+
+    .kpi-card.ok {
+      border-inline-start: 4px solid var(--success);
+    }
+
+    .kpi-card.warn {
+      border-inline-start: 4px solid var(--warning);
+    }
+
+    .kpi-card.accent {
+      border-inline-start: 4px solid var(--primary);
+    }
+
+    /* Accessible Tabs (Modern Web Guidance pattern) */
+    [role="tablist"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-block-end: 1px solid var(--border);
+      margin-block-start: 14px;
+    }
+
+    [role="tab"] {
+      position: relative;
+      background: transparent;
+      border: none;
+      border-radius: 6px 6px 0 0;
+      padding: 10px 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    [role="tab"]:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--primary);
+    }
+
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: -1px;
+      border-block-end: 3px solid var(--primary);
+    }
+
+    [role="tab"]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .panel-body {
+      padding-block-start: 14px;
+    }
+
+    /* Responsive Sticky Tables (Modern Web Guidance pattern) */
+    .table-wrapper {
+      container-type: inline-size;
+      overflow: auto;
+      max-block-size: 430px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: #eef2f7;
+    }
+
+    th,
+    td {
+      padding: 8px 10px;
+      text-align: start;
+      border-block-end: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+      border-block-end: 2px solid var(--border-strong);
+    }
+
+    .num {
+      text-align: end;
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tag-ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .tag-warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .tag-err {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .tag-neutral {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-block-end: 10px;
+    }
+
+    .code-preview {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 4px 0;
+    }
+
+    .radio-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-block: 10px 14px;
+    }
+
+    .radio-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      background: #fff;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .radio-card:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .radio-card-title {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .radio-card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-block-start: 3px;
+    }
+
+    .alert {
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      border: 1px solid transparent;
+      margin-block-start: 12px;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      border-color: #99f6e4;
+      color: #134e4a;
+    }
+
+    .alert-info {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .sources-list {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-block-start: 8px;
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Injetor de NFC-e Extemporânea — SPED EFD ICMS/IPI</h1>
+        <div class="topbar-sub">
+          Escrituração &gt; NF-e Consumidor Final (Modelo 65) &bull; Situação <code>01</code> (Extemporâneo Regular) &bull; Guia Prático v3.2.4
+        </div>
+      </div>
+      <div class="badge-rule">C100 + C190 &bull; E110 (DEB_ESP) &bull; E116 &bull; Bloco 9</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalError" class="alert alert-error" hidden></div>
+
+    <!-- ETAPA 1: ARQUIVO SPED -->
+    <section class="card" aria-labelledby="step1Title">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-num">1</span>
+          <h2 id="step1Title" class="step-title">Arquivo SPED EFD ICMS/IPI Base (.txt)</h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btnPickSped">
+            Selecionar SPED no Windows...
+          </button>
+          <input type="file" id="inputSpedFileBrowser" accept=".txt" hidden />
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <input
+          type="text"
+          id="inputSpedPath"
+          class="path-input"
+          placeholder="Ou cole o caminho do arquivo SPED .txt no disco (ex.: C:\PROJETO SPED\SpedICMS-IPI_...txt)"
+          aria-label="Caminho completo do arquivo SPED"
+        />
+        <button type="button" class="btn-secondary" id="btnLoadSpedTyped">Carregar pelo Caminho</button>
+      </div>
+
+      <div id="quickSpedList" class="quick-pills"></div>
+
+      <div id="spedSummary" hidden>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Contribuinte / UF</div>
+            <div class="meta-val" id="spNome">—</div>
+            <div class="meta-sub" id="spCnpjIe">—</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Competência do SPED (0000)</div>
+            <div class="meta-val" id="spPeriodo">—</div>
+            <div class="meta-sub" id="spRegraData">—</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Escrituração Atual (Bloco C / 1)</div>
+            <div class="meta-val" id="spContagemC">—</div>
+            <div class="meta-sub" id="spLinhasTam">—</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Apuração ICMS Atual (E110)</div>
+            <div class="meta-val" id="spApuracao">—</div>
+            <div class="meta-sub" id="spDebEspAtual">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPA 2: XMLS DE NFC-e -->
+    <section class="card" aria-labelledby="step2Title">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-num">2</span>
+          <h2 id="step2Title" class="step-title">Lote de XMLs de NFC-e Extemporâneas (Modelo 65 Autorizadas)</h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btnPickXmlFolder">
+            Selecionar Pasta de XMLs...
+          </button>
+          <input type="file" id="inputXmlFolderBrowser" webkitdirectory directory multiple hidden />
+          <button type="button" class="btn-secondary" id="btnPickXmlFiles">
+            Selecionar Arquivos XML / ZIP...
+          </button>
+          <input type="file" id="inputXmlFilesBrowser" accept=".xml,.zip" multiple hidden />
+          <button type="button" class="btn-ghost" id="btnClearXmls" hidden>
+            Limpar Lote
+          </button>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <input
+          type="text"
+          id="inputXmlFolderPath"
+          class="path-input"
+          placeholder="Ou cole o caminho de uma pasta/ZIP de XMLs no disco (ex.: C:\XMLS\NOVEMBRO_2026)"
+          aria-label="Caminho da pasta de XMLs no disco"
+        />
+        <button type="button" class="btn-secondary" id="btnLoadXmlFolderTyped">Carregar Pasta pelo Caminho</button>
+      </div>
+
+      <div id="quickTestXmlRow" class="quick-pills" hidden>
+        <span>Teste rápido disponível na pasta do projeto:</span>
+        <button type="button" class="pill-btn" id="btnLoadTestFolder">
+          Carregar pasta xmls_teste_exemplo
+        </button>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div>
+          Ou arraste arquivos <strong>.xml</strong> / <strong>.zip</strong> diretamente para esta área, ou
+          <label for="fileUploadInput" style="color: var(--primary); font-weight: 600; cursor: pointer; text-decoration: underline;">
+            clique aqui para adicionar mais arquivos
+          </label>
+          <input type="file" id="fileUploadInput" multiple accept=".xml,.zip" hidden />
+        </div>
+      </div>
+
+      <div id="xmlSourcesInfo" class="sources-list" hidden></div>
+
+      <!-- Painel de Análise -->
+      <div id="analysisSection" hidden>
+        <div class="kpi-strip">
+          <div class="kpi-card ok">
+            <div class="meta-label">NFC-e Aceitas (COD_SIT=01)</div>
+            <div class="meta-val" id="kpiAceitas">0</div>
+            <div class="meta-sub" id="kpiC190">0 registros C190 gerados</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="meta-label">Valor Contábil Total (VL_DOC)</div>
+            <div class="meta-val" id="kpiVlDoc">R$ 0,00</div>
+            <div class="meta-sub" id="kpiVlBc">BC ICMS: R$ 0,00</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="meta-label">ICMS Extemporâneo a Somar</div>
+            <div class="meta-val" id="kpiVlIcms">R$ 0,00</div>
+            <div class="meta-sub" id="kpiNovoDebEsp">Novo DEB_ESP: R$ 0,00</div>
+          </div>
+          <div class="kpi-card warn">
+            <div class="meta-label">Ignorados / Bloqueados</div>
+            <div class="meta-val" id="kpiRejeitadas">0</div>
+            <div class="meta-sub" id="kpiRejeitadasDetalhe">Duplicadas, período atual ou eventos</div>
+          </div>
+        </div>
+
+        <!-- Tabs de Conferência -->
+        <div role="tablist" aria-label="Relatórios de conferência do lote XML">
+          <button type="button" role="tab" id="tabBtnAceitas" aria-selected="true" aria-controls="panelAceitas" tabindex="0">
+            Notas Aceitas (<span id="cntTabAceitas">0</span>)
+          </button>
+          <button type="button" role="tab" id="tabBtnAnalitico" aria-selected="false" aria-controls="panelAnalitico" tabindex="-1">
+            Resumo Analítico C190 (CST / CFOP)
+          </button>
+          <button type="button" role="tab" id="tabBtnRejeitadas" aria-selected="false" aria-controls="panelRejeitadas" tabindex="-1">
+            Ignorados / Bloqueados (<span id="cntTabRejeitadas">0</span>)
+          </button>
+        </div>
+
+        <!-- Aba 1: Notas Aceitas -->
+        <div role="tabpanel" id="panelAceitas" aria-labelledby="tabBtnAceitas">
+          <div class="panel-body">
+            <div class="table-toolbar">
+              <input
+                type="text"
+                id="searchAceitas"
+                placeholder="Filtrar por número, série, chave, data (DD/MM/AAAA) ou arquivo..."
+                style="min-inline-size: 310px;"
+                aria-label="Filtrar notas aceitas"
+              />
+              <div class="btn-row">
+                <span id="pageInfoAceitas" style="font-size: 12.5px; color: var(--text-muted);"></span>
+                <button type="button" class="btn-secondary" id="btnPrevAceitas">Anterior</button>
+                <button type="button" class="btn-secondary" id="btnNextAceitas">Próxima</button>
+              </div>
+            </div>
+
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tabBtnAceitas">
+              <table>
+                <caption>NFC-e extemporâneas válidas prontas para inserção no Bloco C</caption>
+                <thead>
+                  <tr>
+                    <th>Emissão</th>
+                    <th>Comp.</th>
+                    <th>Série</th>
+                    <th>Número</th>
+                    <th>Chave de Acesso (44 dígitos)</th>
+                    <th class="num">Itens / C190</th>
+                    <th class="num">VL_DOC</th>
+                    <th class="num">VL_BC_ICMS</th>
+                    <th class="num">VL_ICMS</th>
+                    <th>Linhas SPED</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyAceitas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 2: Resumo Analítico C190 -->
+        <div role="tabpanel" id="panelAnalitico" aria-labelledby="tabBtnAnalitico" hidden>
+          <div class="panel-body">
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tabBtnAnalitico">
+              <table>
+                <caption>Consolidação analítica por CST_ICMS, CFOP e Alíquota (Registros C190)</caption>
+                <thead>
+                  <tr>
+                    <th>CST_ICMS</th>
+                    <th>CFOP</th>
+                    <th class="num">Alíquota ICMS</th>
+                    <th class="num">Valor Operação (VL_OPR)</th>
+                    <th class="num">Base de Cálculo (VL_BC_ICMS)</th>
+                    <th class="num">ICMS Destacado (VL_ICMS)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyAnalitico"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 3: Ignorados / Bloqueados -->
+        <div role="tabpanel" id="panelRejeitadas" aria-labelledby="tabBtnRejeitadas" hidden>
+          <div class="panel-body">
+            <div class="table-toolbar">
+              <input
+                type="text"
+                id="searchRejeitadas"
+                placeholder="Filtrar por categoria, motivo, chave ou nome do arquivo..."
+                style="min-inline-size: 310px;"
+                aria-label="Filtrar arquivos bloqueados ou ignorados"
+              />
+              <span id="infoRejeitadasCount" style="font-size: 12.5px; color: var(--text-muted);"></span>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tabBtnRejeitadas">
+              <table>
+                <caption>Arquivos XML ignorados ou bloqueados pelas travas fiscais do PVA</caption>
+                <thead>
+                  <tr>
+                    <th>Classificação</th>
+                    <th>Arquivo</th>
+                    <th>Série / Nº</th>
+                    <th>Emissão</th>
+                    <th>Motivo Fiscal / Regra PVA</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyRejeitadas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPA 3: APURAÇÃO BLOCO E & GERAÇÃO -->
+    <section class="card" aria-labelledby="step3Title">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-num">3</span>
+          <h2 id="step3Title" class="step-title">Tratamento do Bloco E (E110 / E116) e Geração do Novo SPED</h2>
+        </div>
+      </div>
+
+      <div class="radio-cards" role="radiogroup" aria-label="Modo de atualização do Bloco E">
+        <label class="radio-card">
+          <input type="radio" name="modoBlocoE" value="e110_e116" checked />
+          <div>
+            <div class="radio-card-title">Somar no DEB_ESP (E110) + Gerar E116 por Competência (Recomendado)</div>
+            <div class="radio-card-desc">
+              Mantém débitos/créditos normais intactos, soma o ICMS extemporâneo no Campo 15 (<code>DEB_ESP</code>) e já cria o(s) registro(s) <code>E116</code> agrupados por <code>MES_REF</code>.
+            </div>
+          </div>
+        </label>
+
+        <label class="radio-card">
+          <input type="radio" name="modoBlocoE" value="apenas_e110" />
+          <div>
+            <div class="radio-card-title">Somar apenas no DEB_ESP (E110) e preencher E116 no PVA</div>
+            <div class="radio-card-desc">
+              Atualiza automaticamente o Campo 15 (<code>DEB_ESP</code>) do <code>E110</code> e deixa a guia/obrigação <code>E116</code> para digitação manual dentro do PVA.
+            </div>
+          </div>
+        </label>
+
+        <label class="radio-card">
+          <input type="radio" name="modoBlocoE" value="nao_alterar" />
+          <div>
+            <div class="radio-card-title">Injetar apenas Bloco C + Bloco 9 (Não alterar Bloco E)</div>
+            <div class="radio-card-desc">
+              Insere todos os <code>C100</code> e <code>C190</code> com <code>COD_SIT=01</code> e recalcula contadores, mantendo <code>E110</code> inalterado.
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <div id="e116ConfigContainer" hidden>
+        <h3 style="font-size: 14px; margin: 12px 0 4px;">
+          Parâmetros das Obrigações a Recolher (<code>E116</code>) por Competência de Emissão (SEFIN-RO)
+        </h3>
+        <div style="font-size: 12.5px; color: var(--text-muted); margin-block-end: 8px;">
+          Tabela Oficial de Receitas SEFIN-RO: <strong><code>1662</code></strong> = ICMS Denúncia Espontânea / Extemporâneo (Autolançamento) &bull;
+          <strong><code>1212</code></strong> = ICMS Comércio Normal &bull; <strong><code>1112</code></strong> = ICMS Indústria Normal.
+        </div>
+        <datalist id="listaCodRecRO">
+          <option value="1662">1662 - ICMS Denúncia Espontânea / Extemporâneo (SEFIN-RO)</option>
+          <option value="1212">1212 - ICMS Comércio Normal (SEFIN-RO)</option>
+          <option value="1112">1112 - ICMS Indústria Normal (SEFIN-RO)</option>
+          <option value="1245">1245 - ICMS Comércio ST Saída (SEFIN-RO)</option>
+          <option value="1231">1231 - ICMS Comércio ST Entrada (SEFIN-RO)</option>
+        </datalist>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Configuração de registros E116 por competência">
+          <table>
+            <caption>Parâmetros editáveis de geração do registro E116 por competência</caption>
+            <thead>
+              <tr>
+                <th>Competência (MES_REF)</th>
+                <th class="num">Qtd. NFC-e</th>
+                <th class="num">VL_DOC</th>
+                <th class="num">ICMS (VL_OR)</th>
+                <th>COD_OR</th>
+                <th>Vencimento (DT_VCTO)</th>
+                <th>Cód. Receita (COD_REC)</th>
+                <th>Descrição Complementar (TXT_COMPL)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyE116Config"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="margin-block-start: 16px;">
+        <label for="inputOutputPath" style="display: block; font-weight: 600; font-size: 13px; margin-block-end: 6px;">
+          Arquivo SPED de Saída no Disco (o arquivo original nunca é sobrescrito):
+        </label>
+        <div class="input-bar">
+          <input
+            type="text"
+            id="inputOutputPath"
+            class="path-input"
+            placeholder="O caminho de saída será preenchido automaticamente ao selecionar o SPED..."
+          />
+          <button type="button" class="btn-success" id="btnGenerateSped" disabled>
+            Gerar Novo SPED Auditado (.txt)
+          </button>
+        </div>
+      </div>
+
+      <div id="generationResult" hidden></div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const PAGE_SIZE = 100;
+    let notasAceitasAll = [];
+    let notasRejeitadasAll = [];
+    let competenciasAll = [];
+    let currentPageAceitas = 1;
+    let expandedPreviewKeys = new Set();
+
+    const el = (id) => document.getElementById(id);
+
+    function showError(msg) {
+      const box = el("globalError");
+      if (!msg) {
+        box.hidden = true;
+        box.textContent = "";
+        return;
+      }
+      box.textContent = msg;
+      box.hidden = false;
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function apiPost(url, payload) {
+      showError("");
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload || {}),
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.erro || `Erro HTTP ${resp.status}`);
+      }
+      return data;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Accessible Tabs (roving tabindex + Left/Right/Home/End)
+    function initTabs() {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      function activateTab(tab, focusIt = false) {
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", active ? "true" : "false");
+          t.tabIndex = active ? 0 : -1;
+          const panel = el(t.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !active;
+        });
+        if (focusIt) tab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activateTab(tab, false));
+        tab.addEventListener("keydown", (ev) => {
+          let nextIdx = null;
+          if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+          else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (ev.key === "Home") nextIdx = 0;
+          else if (ev.key === "End") nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            ev.preventDefault();
+            activateTab(tabs[nextIdx], true);
+          }
+        });
+      });
+    }
+
+    function renderSpedSummary(sped, caminhoSaidaSugerido) {
+      if (!sped) return;
+      el("inputSpedPath").value = sped.caminho;
+      el("spNome").textContent = `${sped.nome} (${sped.uf})`;
+      el("spCnpjIe").textContent = `CNPJ: ${sped.cnpj_fmt} • IE: ${sped.ie} • Perfil ${sped.ind_perfil}`;
+      el("spPeriodo").textContent = `${sped.dt_ini_br} a ${sped.dt_fin_br} (Leiaute ${sped.cod_ver})`;
+      el("spRegraData").textContent = `Aceita NFC-e com emissão anterior a ${sped.dt_ini_br}`;
+      el("spContagemC").textContent = `${sped.total_c100_mod65.toLocaleString("pt-BR")} NFC-e (de ${sped.total_c100.toLocaleString("pt-BR")} C100)`;
+      el("spLinhasTam").textContent = `${sped.total_linhas.toLocaleString("pt-BR")} linhas • ${sped.tamanho_mb} MB • ${sped.qtd_1601} reg. 1601`;
+      el("spApuracao").textContent = `Recolher: ${sped.vl_icms_recolher_fmt} | Credor: ${sped.vl_sld_credor_fmt}`;
+      el("spDebEspAtual").textContent = `DEB_ESP atual (Campo 15): ${sped.deb_esp_atual_fmt}`;
+      el("spedSummary").hidden = false;
+
+      if (caminhoSaidaSugerido) {
+        el("inputOutputPath").value = caminhoSaidaSugerido;
+      }
+      updateGenerateButtonState();
+    }
+
+    function updateGenerateButtonState() {
+      const hasSped = !el("spedSummary").hidden;
+      const hasValidNotes = notasAceitasAll.length > 0;
+      el("btnGenerateSped").disabled = !(hasSped && hasValidNotes);
+    }
+
+    function renderAceitasTable() {
+      const q = el("searchAceitas").value.trim().toLowerCase();
+      const filtered = q
+        ? notasAceitasAll.filter(
+            (n) =>
+              n.num_doc.toLowerCase().includes(q) ||
+              n.ser.toLowerCase().includes(q) ||
+              n.chv_nfe.toLowerCase().includes(q) ||
+              n.dt_doc_br.toLowerCase().includes(q) ||
+              n.arquivo_origem.toLowerCase().includes(q)
+          )
+        : notasAceitasAll;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPageAceitas > totalPages) currentPageAceitas = totalPages;
+      const start = (currentPageAceitas - 1) * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+
+      el("pageInfoAceitas").textContent = filtered.length
+        ? `Exibindo ${start + 1}–${start + slice.length} de ${filtered.length.toLocaleString("pt-BR")}`
+        : "Nenhuma nota encontrada";
+      el("btnPrevAceitas").disabled = currentPageAceitas <= 1;
+      el("btnNextAceitas").disabled = currentPageAceitas >= totalPages;
+
+      const tbody = el("tbodyAceitas");
+      if (!slice.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma NFC-e extemporânea válida para exibir.</td></tr>`;
+        return;
+      }
+
+      const rowsHtml = [];
+      for (const n of slice) {
+        const isOpen = expandedPreviewKeys.has(n.chv_nfe);
+        rowsHtml.push(`
+          <tr>
+            <td>${escapeHtml(n.dt_doc_br)}</td>
+            <td><span class="tag tag-ok">${escapeHtml(n.mes_ref_br)}</span></td>
+            <td class="mono">${escapeHtml(n.ser)}</td>
+            <td class="mono"><strong>${escapeHtml(n.num_doc)}</strong></td>
+            <td class="mono" title="${escapeHtml(n.arquivo_origem)}">${escapeHtml(n.chv_nfe)}</td>
+            <td class="num">${n.qtd_itens} / ${n.qtd_c190}</td>
+            <td class="num">${escapeHtml(n.vl_doc_fmt)}</td>
+            <td class="num">${escapeHtml(n.vl_bc_icms_fmt)}</td>
+            <td class="num"><strong>${escapeHtml(n.vl_icms_fmt)}</strong></td>
+            <td>
+              <button type="button" class="btn-secondary" style="padding:3px 8px;font-size:12px;" data-preview-key="${escapeHtml(n.chv_nfe)}">
+                ${isOpen ? "Ocultar" : "Ver |C100|"}
+              </button>
+            </td>
+          </tr>
+        `);
+        if (isOpen) {
+          rowsHtml.push(`
+            <tr>
+              <td colspan="10" style="background:#f8fafc;">
+                <div style="font-size:12px;color:var(--text-muted);margin-block-end:4px;">
+                  Arquivo: <strong>${escapeHtml(n.arquivo_origem)}</strong>
+                </div>
+                <div class="code-preview">${escapeHtml(n.preview_sped.join("\n"))}</div>
+              </td>
+            </tr>
+          `);
+        }
+      }
+      tbody.innerHTML = rowsHtml.join("");
+
+      tbody.querySelectorAll("[data-preview-key]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.getAttribute("data-preview-key");
+          if (expandedPreviewKeys.has(k)) expandedPreviewKeys.delete(k);
+          else expandedPreviewKeys.add(k);
+          renderAceitasTable();
+        });
+      });
+    }
+
+    function renderAnaliticoTable(lista) {
+      const tbody = el("tbodyAnalitico");
+      if (!lista || !lista.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">Sem registros C190 para exibir.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = lista
+        .map(
+          (r) => `
+          <tr>
+            <td class="mono"><strong>${escapeHtml(r.cst_icms)}</strong></td>
+            <td class="mono"><strong>${escapeHtml(r.cfop)}</strong></td>
+            <td class="num">${escapeHtml(r.aliq_icms)}</td>
+            <td class="num">${escapeHtml(r.vl_opr_fmt)}</td>
+            <td class="num">${escapeHtml(r.vl_bc_icms_fmt)}</td>
+            <td class="num"><strong>${escapeHtml(r.vl_icms_fmt)}</strong></td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function badgeCategoria(cat) {
+      const map = {
+        duplicada_sped: ["Já no SPED", "tag-neutral"],
+        duplicada_lote: ["Duplicada no Lote", "tag-neutral"],
+        periodo_atual: ["Período Atual (>= DT_INI)", "tag-warn"],
+        evento: ["Evento / Inutilização", "tag-neutral"],
+        cancelada: ["Cancelada / Não Autoriz.", "tag-err"],
+        outro_cnpj: ["Outro CNPJ", "tag-err"],
+        modelo: ["Outro Modelo (!= 65)", "tag-warn"],
+        erro: ["Erro XML / Validação", "tag-err"],
+      };
+      const [label, cls] = map[cat] || [cat, "tag-warn"];
+      return `<span class="tag ${cls}">${escapeHtml(label)}</span>`;
+    }
+
+    function renderRejeitadasTable() {
+      const q = el("searchRejeitadas").value.trim().toLowerCase();
+      const filtered = q
+        ? notasRejeitadasAll.filter(
+            (r) =>
+              r.arquivo_origem.toLowerCase().includes(q) ||
+              r.motivo.toLowerCase().includes(q) ||
+              r.categoria.toLowerCase().includes(q) ||
+              (r.chv_nfe || "").toLowerCase().includes(q)
+          )
+        : notasRejeitadasAll;
+
+      const cap = filtered.slice(0, 300);
+      el("infoRejeitadasCount").textContent =
+        filtered.length > 300
+          ? `Exibindo 300 de ${filtered.length.toLocaleString("pt-BR")} registros`
+          : `${filtered.length.toLocaleString("pt-BR")} arquivo(s)`;
+
+      const tbody = el("tbodyRejeitadas");
+      if (!cap.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px;">Nenhum arquivo bloqueado ou ignorado.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cap
+        .map(
+          (r) => `
+          <tr>
+            <td>${badgeCategoria(r.categoria)}</td>
+            <td class="mono">${escapeHtml(r.arquivo_origem)}</td>
+            <td class="mono">${r.ser || r.num_doc ? `${escapeHtml(r.ser)} / ${escapeHtml(r.num_doc)}` : "—"}</td>
+            <td>${escapeHtml(r.dt_doc_br || "—")}</td>
+            <td>${escapeHtml(r.motivo)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function renderE116ConfigTable() {
+      const modo = document.querySelector('input[name="modoBlocoE"]:checked')?.value || "e110_e116";
+      const comIcms = competenciasAll.filter((c) => c.tem_icms);
+      const container = el("e116ConfigContainer");
+
+      if (modo !== "e110_e116" || !comIcms.length) {
+        container.hidden = true;
+        return;
+      }
+      container.hidden = false;
+
+      const tbody = el("tbodyE116Config");
+      tbody.innerHTML = comIcms
+        .map(
+          (c) => `
+          <tr data-mes-ref="${escapeHtml(c.mes_ref)}">
+            <td class="mono"><strong>${escapeHtml(c.mes_ref_br)}</strong> (<code>${escapeHtml(c.mes_ref)}</code>)</td>
+            <td class="num">${c.qtd_notas}</td>
+            <td class="num">${escapeHtml(c.vl_doc_fmt)}</td>
+            <td class="num"><strong>${escapeHtml(c.vl_icms_fmt)}</strong></td>
+            <td>
+              <select class="cfg-cod-or" aria-label="COD_OR da competência ${escapeHtml(c.mes_ref_br)}">
+                <option value="090" selected>090 - Outras obrigações do ICMS</option>
+                <option value="000">000 - ICMS a recolher</option>
+              </select>
+            </td>
+            <td>
+              <input type="text" class="cfg-dt-vcto mono" value="${escapeHtml(c.dt_vcto_sugerida)}" style="inline-size:115px;" aria-label="Data de vencimento ${escapeHtml(c.mes_ref_br)}" />
+            </td>
+            <td>
+              <input type="text" class="cfg-cod-rec mono" list="listaCodRecRO" value="1662" style="inline-size:105px;" aria-label="Código de receita estadual ${escapeHtml(c.mes_ref_br)}" />
+            </td>
+            <td>
+              <input type="text" class="cfg-txt-compl" value="ICMS EXTEMPORANEO NFC-E REF ${escapeHtml(c.mes_ref_br)}" style="inline-size:100%;min-inline-size:220px;" aria-label="Descrição complementar ${escapeHtml(c.mes_ref_br)}" />
+            </td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function applyAnalysisData(payload) {
+      const resumo = payload.resumo;
+      notasAceitasAll = resumo.notas_aceitas || [];
+      notasRejeitadasAll = resumo.notas_rejeitadas || [];
+      competenciasAll = resumo.competencias || [];
+      currentPageAceitas = 1;
+      expandedPreviewKeys.clear();
+
+      el("analysisSection").hidden = false;
+      el("btnClearXmls").hidden = false;
+      el("generationResult").hidden = true;
+
+      const partesFonte = [];
+      if (payload.fontes_disco && payload.fontes_disco.length) {
+        partesFonte.push(`Fontes no disco: ${payload.fontes_disco.join(" | ")}`);
+      }
+      if (payload.qtd_uploads_navegador > 0) {
+        partesFonte.push(`Arquivos enviados via navegador: ${payload.qtd_uploads_navegador}`);
+      }
+      const srcBox = el("xmlSourcesInfo");
+      srcBox.textContent = partesFonte.join(" • ");
+      srcBox.hidden = partesFonte.length === 0;
+
+      el("kpiAceitas").textContent = resumo.qtd_aceitas.toLocaleString("pt-BR");
+      el("kpiC190").textContent = `${resumo.qtd_c190_gerados.toLocaleString("pt-BR")} registros C190 gerados`;
+      el("kpiVlDoc").textContent = resumo.tot_vl_doc_fmt;
+      el("kpiVlBc").textContent = `BC ICMS: ${resumo.tot_vl_bc_fmt}`;
+      el("kpiVlIcms").textContent = resumo.tot_vl_icms_fmt;
+      el("kpiNovoDebEsp").textContent = `Novo DEB_ESP (E110): ${resumo.novo_deb_esp_fmt}`;
+      el("kpiRejeitadas").textContent = resumo.qtd_rejeitadas.toLocaleString("pt-BR");
+
+      const cr = resumo.contagem_rejeitadas || {};
+      const detParts = [];
+      if (cr.duplicada_sped) detParts.push(`${cr.duplicada_sped} já no SPED`);
+      if (cr.periodo_atual) detParts.push(`${cr.periodo_atual} período atual`);
+      if (cr.outro_cnpj) detParts.push(`${cr.outro_cnpj} outro CNPJ`);
+      if (cr.cancelada) detParts.push(`${cr.cancelada} canceladas`);
+      if (cr.evento) detParts.push(`${cr.evento} eventos`);
+      if (cr.erro) detParts.push(`${cr.erro} inválidos`);
+      el("kpiRejeitadasDetalhe").textContent = detParts.length ? detParts.join(" • ") : "Nenhum bloqueio";
+
+      el("cntTabAceitas").textContent = resumo.qtd_aceitas.toLocaleString("pt-BR");
+      el("cntTabRejeitadas").textContent = resumo.qtd_rejeitadas.toLocaleString("pt-BR");
+
+      renderAceitasTable();
+      renderAnaliticoTable(resumo.resumo_analitico);
+      renderRejeitadasTable();
+      renderE116ConfigTable();
+      updateGenerateButtonState();
+    }
+
+    async function loadWorkspaceInfo() {
+      try {
+        const resp = await fetch("/api/workspace-info");
+        const data = await resp.json();
+        if (!data.ok) return;
+
+        const qList = el("quickSpedList");
+        const origFiles = (data.arquivos_txt || []).filter((f) => !f.gerado);
+        if (origFiles.length) {
+          qList.innerHTML =
+            `<span>Arquivos SPED na pasta atual:</span>` +
+            origFiles
+              .map(
+                (f) =>
+                  `<button type="button" class="pill-btn" data-sped-path="${escapeHtml(f.caminho)}">${escapeHtml(f.nome)} (${f.tamanho_kb} KB)</button>`
+              )
+              .join("");
+          qList.querySelectorAll("[data-sped-path]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              try {
+                const res = await apiPost("/api/load-sped", { caminho: btn.getAttribute("data-sped-path") });
+                renderSpedSummary(res.sped, res.caminho_saida_sugerido);
+                if (res.analise) applyAnalysisData(res.analise);
+              } catch (e) {
+                showError(e.message);
+              }
+            });
+          });
+        }
+
+        if (data.pasta_teste) {
+          el("quickTestXmlRow").hidden = false;
+          el("btnLoadTestFolder").onclick = async () => {
+            try {
+              const res = await apiPost("/api/add-xml-path", {
+                caminho: data.pasta_teste,
+                substituir: true,
+              });
+              applyAnalysisData(res);
+            } catch (e) {
+              showError(e.message);
+            }
+          };
+        }
+
+        if (data.sped_atual) {
+          renderSpedSummary(data.sped_atual, data.caminho_saida_sugerido);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function uploadSpedBrowserFile(file) {
+      if (!file) return;
+      showError("");
+      const btn = el("btnPickSped");
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Carregando SPED...";
+      try {
+        const resp = await fetch("/api/upload-sped", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/octet-stream",
+            "X-Filename": encodeURIComponent(file.name),
+          },
+          body: file,
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.erro || "Falha ao carregar o arquivo SPED selecionado.");
+        }
+        renderSpedSummary(data.sped, data.caminho_saida_sugerido);
+        if (data.analise) applyAnalysisData(data.analise);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    async function uploadBrowserFiles(fileList, replaceExisting = false) {
+      if (!fileList || !fileList.length) return;
+      showError("");
+
+      const validFiles = Array.from(fileList).filter((f) => {
+        const n = (f.name || "").toLowerCase();
+        return n.endsWith(".xml") || n.endsWith(".zip");
+      });
+
+      if (!validFiles.length) {
+        throw new Error("Nenhum arquivo .xml ou .zip encontrado na seleção.");
+      }
+
+      const btnFolder = el("btnPickXmlFolder");
+      const origFolderTxt = btnFolder.textContent;
+      btnFolder.disabled = true;
+
+      try {
+        const CHUNK = 150;
+        let lastData = null;
+        for (let i = 0; i < validFiles.length; i += CHUNK) {
+          const slice = validFiles.slice(i, i + CHUNK);
+          const isFirst = i === 0;
+          const isLast = i + CHUNK >= validFiles.length;
+          btnFolder.textContent = `Analisando XMLs (${Math.min(i + CHUNK, validFiles.length)}/${validFiles.length})...`;
+
+          const fd = new FormData();
+          for (const f of slice) {
+            const label = f.webkitRelativePath || f.name;
+            fd.append("files", f, label);
+          }
+
+          const url = `/api/upload-xmls?replace=${replaceExisting && isFirst ? "1" : "0"}&analyze=${isLast ? "1" : "0"}`;
+          const resp = await fetch(url, { method: "POST", body: fd });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.erro || "Falha ao processar arquivos XML enviados.");
+          }
+          lastData = data;
+        }
+        if (lastData && lastData.resumo) {
+          applyAnalysisData(lastData);
+        }
+      } finally {
+        btnFolder.disabled = false;
+        btnFolder.textContent = origFolderTxt;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initTabs();
+      loadWorkspaceInfo();
+
+      // Seletor nativo do Windows direto pelo navegador (abre sempre em 1º plano!)
+      el("btnPickSped").addEventListener("click", () => {
+        el("inputSpedFileBrowser").click();
+      });
+
+      el("inputSpedFileBrowser").addEventListener("change", async (ev) => {
+        try {
+          const f = ev.target.files && ev.target.files[0];
+          if (f) await uploadSpedBrowserFile(f);
+        } catch (e) {
+          showError(e.message);
+        } finally {
+          ev.target.value = "";
+        }
+      });
+
+      el("btnLoadSpedTyped").addEventListener("click", async () => {
+        try {
+          const res = await apiPost("/api/load-sped", { caminho: el("inputSpedPath").value });
+          renderSpedSummary(res.sped, res.caminho_saida_sugerido);
+          if (res.analise) applyAnalysisData(res.analise);
+        } catch (e) {
+          showError(e.message);
+        }
+      });
+
+      el("btnPickXmlFolder").addEventListener("click", () => {
+        el("inputXmlFolderBrowser").click();
+      });
+
+      el("inputXmlFolderBrowser").addEventListener("change", async (ev) => {
+        try {
+          if (ev.target.files && ev.target.files.length) {
+            await uploadBrowserFiles(ev.target.files, true);
+          }
+        } catch (e) {
+          showError(e.message);
+        } finally {
+          ev.target.value = "";
+        }
+      });
+
+      el("btnPickXmlFiles").addEventListener("click", () => {
+        el("inputXmlFilesBrowser").click();
+      });
+
+      el("inputXmlFilesBrowser").addEventListener("change", async (ev) => {
+        try {
+          if (ev.target.files && ev.target.files.length) {
+            await uploadBrowserFiles(ev.target.files, false);
+          }
+        } catch (e) {
+          showError(e.message);
+        } finally {
+          ev.target.value = "";
+        }
+      });
+
+      el("btnLoadXmlFolderTyped").addEventListener("click", async () => {
+        try {
+          const res = await apiPost("/api/add-xml-path", {
+            caminho: el("inputXmlFolderPath").value,
+            substituir: false,
+          });
+          applyAnalysisData(res);
+        } catch (e) {
+          showError(e.message);
+        }
+      });
+
+      el("btnClearXmls").addEventListener("click", async () => {
+        try {
+          await apiPost("/api/clear-xmls");
+          notasAceitasAll = [];
+          notasRejeitadasAll = [];
+          competenciasAll = [];
+          el("analysisSection").hidden = true;
+          el("xmlSourcesInfo").hidden = true;
+          el("btnClearXmls").hidden = true;
+          el("e116ConfigContainer").hidden = true;
+          el("generationResult").hidden = true;
+          updateGenerateButtonState();
+        } catch (e) {
+          showError(e.message);
+        }
+      });
+
+      el("fileUploadInput").addEventListener("change", async (ev) => {
+        try {
+          await uploadBrowserFiles(ev.target.files, false);
+          ev.target.value = "";
+        } catch (e) {
+          showError(e.message);
+        }
+      });
+
+      const dz = el("dropzone");
+      dz.addEventListener("dragover", (ev) => {
+        ev.preventDefault();
+        dz.classList.add("dragover");
+      });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", async (ev) => {
+        ev.preventDefault();
+        dz.classList.remove("dragover");
+        try {
+          await uploadBrowserFiles(ev.dataTransfer.files, false);
+        } catch (e) {
+          showError(e.message);
+        }
+      });
+
+      el("searchAceitas").addEventListener("input", () => {
+        currentPageAceitas = 1;
+        renderAceitasTable();
+      });
+      el("btnPrevAceitas").addEventListener("click", () => {
+        if (currentPageAceitas > 1) {
+          currentPageAceitas--;
+          renderAceitasTable();
+        }
+      });
+      el("btnNextAceitas").addEventListener("click", () => {
+        currentPageAceitas++;
+        renderAceitasTable();
+      });
+      el("searchRejeitadas").addEventListener("input", renderRejeitadasTable);
+
+      document.querySelectorAll('input[name="modoBlocoE"]').forEach((r) => {
+        r.addEventListener("change", renderE116ConfigTable);
+      });
+
+      el("btnGenerateSped").addEventListener("click", async () => {
+        const btn = el("btnGenerateSped");
+        btn.disabled = true;
+        try {
+          const modo = document.querySelector('input[name="modoBlocoE"]:checked')?.value || "e110_e116";
+          const cfgs = [];
+          document.querySelectorAll("#tbodyE116Config tr[data-mes-ref]").forEach((tr) => {
+            cfgs.push({
+              mes_ref: tr.getAttribute("data-mes-ref"),
+              cod_or: tr.querySelector(".cfg-cod-or").value,
+              dt_vcto: tr.querySelector(".cfg-dt-vcto").value,
+              cod_rec: tr.querySelector(".cfg-cod-rec").value,
+              txt_compl: tr.querySelector(".cfg-txt-compl").value,
+            });
+          });
+
+          const data = await apiPost("/api/generate", {
+            modo_bloco_e: modo,
+            caminho_saida: el("inputOutputPath").value,
+            configs_e116: cfgs,
+          });
+
+          const r = data.resultado;
+          const avisosHtml = (r.auditoria.avisos || [])
+            .map((a) => `<li style="margin-block-start:4px;">${escapeHtml(a)}</li>`)
+            .join("");
+
+          const box = el("generationResult");
+          box.className = "alert alert-success";
+          box.innerHTML = `
+            <div style="font-weight:700;font-size:15px;margin-block-end:6px;">
+              Novo arquivo SPED gerado e aprovado na auto-auditoria estrutural PVA!
+            </div>
+            <div>
+              <strong>Arquivo salvo em:</strong> <code class="mono">${escapeHtml(r.caminho_saida)}</code>
+            </div>
+            <div style="margin-block-start:6px;">
+              <strong>Resumo da injeção:</strong>
+              +${r.qtd_notas_injetadas} registros <code>C100</code> (Mod. 65, Sit. 01) &bull;
+              +${r.qtd_c190_injetados} registros <code>C190</code> &bull;
+              +${r.qtd_e116_injetados} registros <code>E116</code> &bull;
+              <code>DEB_ESP</code>: ${escapeHtml(r.deb_esp_antes_fmt)} &rarr; <strong>${escapeHtml(r.deb_esp_depois_fmt)}</strong> &bull;
+              Linhas totais (<code>9999</code>): ${r.total_linhas_antes.toLocaleString("pt-BR")} &rarr; <strong>${r.total_linhas_depois.toLocaleString("pt-BR")}</strong>
+            </div>
+            ${avisosHtml ? `<ul style="margin:8px 0 0 18px;padding:0;">${avisosHtml}</ul>` : ""}
+            <div class="btn-row" style="margin-block-start:12px;">
+              <button type="button" class="btn-primary" id="btnRevealExplorer">Mostrar no Windows Explorer</button>
+              <button type="button" class="btn-secondary" id="btnSaveAsPicker">Salvar Como em outra pasta...</button>
+              <a href="/api/download-output" style="text-decoration:none;">
+                <button type="button" class="btn-secondary">Baixar Cópia (.txt)</button>
+              </a>
+            </div>
+          `;
+          box.hidden = false;
+
+          el("btnRevealExplorer").addEventListener("click", async () => {
+            try {
+              await apiPost("/api/reveal-file", { caminho: r.caminho_saida });
+            } catch (e) {
+              showError(e.message);
+            }
+          });
+
+          el("btnSaveAsPicker").addEventListener("click", async () => {
+            try {
+              const respFile = await fetch("/api/download-output");
+              const blob = await respFile.blob();
+              if (window.showSaveFilePicker) {
+                const handle = await window.showSaveFilePicker({
+                  suggestedName: r.nome_arquivo_saida,
+                  types: [{ description: "Arquivo SPED TXT", accept: { "text/plain": [".txt"] } }],
+                });
+                const writable = await handle.createWritable();
+                await writable.write(blob);
+                await writable.close();
+              } else {
+                window.location.href = "/api/download-output";
+              }
+            } catch (e) {
+              if (e && e.name !== "AbortError") showError(e.message);
+            }
+          });
+        } catch (e) {
+          showError(e.message);
+        } finally {
+          updateGenerateButtonState();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

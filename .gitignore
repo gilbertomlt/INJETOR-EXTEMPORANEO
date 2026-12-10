@@ -1,0 +1,18 @@
+# =====================================================================
+# PROTEÇÃO DE SIGILO FISCAL — NUNCA VERSIONAR ARQUIVOS SPED OU XML REAIS
+# =====================================================================
+*.txt
+*.xml
+*.zip
+*.pdf
+xmls_teste_exemplo/
+
+# Python / Sistema Operacional
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
