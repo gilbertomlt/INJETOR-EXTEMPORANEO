@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Injetor NFC-e Extemporanea (COD_SIT=01) - SPED EFD ICMS/IPI
+title Injetor NF-e (55) e NFC-e (65) Extemporanea (COD_SIT=01) - SPED EFD ICMS/IPI
 cd /d "%~dp0"
 
 where python >nul 2>nul

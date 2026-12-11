@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Injetor NFC-e Extemporânea (COD_SIT=01) — SPED EFD ICMS/IPI</title>
+  <title>Injetor NF-e (55) e NFC-e (65) Extemporânea (COD_SIT=01) — SPED EFD ICMS/IPI</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -397,7 +397,8 @@
 
     table {
       inline-size: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       font-size: 13px;
       font-variant-numeric: tabular-nums;
     }
@@ -474,6 +475,12 @@
     .tag-neutral {
       background: #e2e8f0;
       color: #334155;
+    }
+
+    .tag-mod55 {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfd7ed;
     }
 
     .table-toolbar {
@@ -570,12 +577,12 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div>
-        <h1>Injetor de NFC-e Extemporânea — SPED EFD ICMS/IPI</h1>
+        <h1>Injetor de NF-e (55) e NFC-e (65) Extemporânea — SPED EFD ICMS/IPI</h1>
         <div class="topbar-sub">
-          Escrituração &gt; NF-e Consumidor Final (Modelo 65) &bull; Situação <code>01</code> (Extemporâneo Regular) &bull; Guia Prático v3.2.4
+          Escrituração &gt; Saídas Extemporâneas (Modelos 55 e 65) &bull; Situação <code>01</code> &bull; Cadastro <code>0150</code> Automático &bull; Guia Prático v3.2.4
         </div>
       </div>
-      <div class="badge-rule">C100 + C190 &bull; E110 (DEB_ESP) &bull; E116 &bull; Bloco 9</div>
+      <div class="badge-rule">0150 &bull; C100 + C190 &bull; E110 (DEB_ESP) &bull; E116 &bull; Bloco 9</div>
     </div>
   </header>
 
@@ -636,12 +643,12 @@
       </div>
     </section>
 
-    <!-- ETAPA 2: XMLS DE NFC-e -->
+    <!-- ETAPA 2: XMLS DE NF-e (55) E NFC-e (65) -->
     <section class="card" aria-labelledby="step2Title">
       <div class="step-header">
         <div class="step-title-group">
           <span class="step-num">2</span>
-          <h2 id="step2Title" class="step-title">Lote de XMLs de NFC-e Extemporâneas (Modelo 65 Autorizadas)</h2>
+          <h2 id="step2Title" class="step-title">Lote de XMLs Extemporâneos — NF-e (Modelo 55) e NFC-e (Modelo 65) de Saída</h2>
         </div>
         <div class="btn-row">
           <button type="button" class="btn-primary" id="btnPickXmlFolder">
@@ -692,7 +699,7 @@
       <div id="analysisSection" hidden>
         <div class="kpi-strip">
           <div class="kpi-card ok">
-            <div class="meta-label">NFC-e Aceitas (COD_SIT=01)</div>
+            <div class="meta-label">Notas Aceitas (COD_SIT=01)</div>
             <div class="meta-val" id="kpiAceitas">0</div>
             <div class="meta-sub" id="kpiC190">0 registros C190 gerados</div>
           </div>
@@ -733,8 +740,8 @@
               <input
                 type="text"
                 id="searchAceitas"
-                placeholder="Filtrar por número, série, chave, data (DD/MM/AAAA) ou arquivo..."
-                style="min-inline-size: 310px;"
+                placeholder="Filtrar por modelo (55/65), número, participante, chave, data ou arquivo..."
+                style="min-inline-size: 330px;"
                 aria-label="Filtrar notas aceitas"
               />
               <div class="btn-row">
@@ -746,19 +753,20 @@
 
             <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tabBtnAceitas">
               <table>
-                <caption>NFC-e extemporâneas válidas prontas para inserção no Bloco C</caption>
+                <caption>NF-e (55) e NFC-e (65) extemporâneas válidas prontas para inserção no SPED</caption>
                 <thead>
                   <tr>
-                    <th>Emissão</th>
-                    <th>Comp.</th>
-                    <th>Série</th>
-                    <th>Número</th>
-                    <th>Chave de Acesso (44 dígitos)</th>
-                    <th class="num">Itens / C190</th>
-                    <th class="num">VL_DOC</th>
-                    <th class="num">VL_BC_ICMS</th>
-                    <th class="num">VL_ICMS</th>
-                    <th>Linhas SPED</th>
+                    <th scope="col">Mod.</th>
+                    <th scope="col">Emissão</th>
+                    <th scope="col">Comp.</th>
+                    <th scope="col">Série / Número</th>
+                    <th scope="col">Participante (0150)</th>
+                    <th scope="col">Chave de Acesso (44 dígitos)</th>
+                    <th scope="col" class="num">Itens / C190</th>
+                    <th scope="col" class="num">VL_DOC</th>
+                    <th scope="col" class="num">VL_BC_ICMS</th>
+                    <th scope="col" class="num">VL_ICMS</th>
+                    <th scope="col">Linhas SPED</th>
                   </tr>
                 </thead>
                 <tbody id="tbodyAceitas"></tbody>
@@ -855,9 +863,9 @@
         <label class="radio-card">
           <input type="radio" name="modoBlocoE" value="nao_alterar" />
           <div>
-            <div class="radio-card-title">Injetar apenas Bloco C + Bloco 9 (Não alterar Bloco E)</div>
+            <div class="radio-card-title">Injetar apenas Bloco 0 / C + Bloco 9 (Não alterar Bloco E)</div>
             <div class="radio-card-desc">
-              Insere todos os <code>C100</code> e <code>C190</code> com <code>COD_SIT=01</code> e recalcula contadores, mantendo <code>E110</code> inalterado.
+              Insere novos <code>0150</code> (Mod. 55) + todos os <code>C100</code> e <code>C190</code> com <code>COD_SIT=01</code> e recalcula contadores, mantendo <code>E110</code> inalterado.
             </div>
           </div>
         </label>
@@ -883,14 +891,14 @@
             <caption>Parâmetros editáveis de geração do registro E116 por competência</caption>
             <thead>
               <tr>
-                <th>Competência (MES_REF)</th>
-                <th class="num">Qtd. NFC-e</th>
-                <th class="num">VL_DOC</th>
-                <th class="num">ICMS (VL_OR)</th>
-                <th>COD_OR</th>
-                <th>Vencimento (DT_VCTO)</th>
-                <th>Cód. Receita (COD_REC)</th>
-                <th>Descrição Complementar (TXT_COMPL)</th>
+                <th scope="col">Competência (MES_REF)</th>
+                <th scope="col" class="num">Qtd. Notas</th>
+                <th scope="col" class="num">VL_DOC</th>
+                <th scope="col" class="num">ICMS (VL_OR)</th>
+                <th scope="col">COD_OR</th>
+                <th scope="col">Vencimento (DT_VCTO)</th>
+                <th scope="col">Cód. Receita (COD_REC)</th>
+                <th scope="col">Descrição Complementar (TXT_COMPL)</th>
               </tr>
             </thead>
             <tbody id="tbodyE116Config"></tbody>
@@ -1001,9 +1009,11 @@
       el("spNome").textContent = `${sped.nome} (${sped.uf})`;
       el("spCnpjIe").textContent = `CNPJ: ${sped.cnpj_fmt} • IE: ${sped.ie} • Perfil ${sped.ind_perfil}`;
       el("spPeriodo").textContent = `${sped.dt_ini_br} a ${sped.dt_fin_br} (Leiaute ${sped.cod_ver})`;
-      el("spRegraData").textContent = `Aceita NFC-e com emissão anterior a ${sped.dt_ini_br}`;
-      el("spContagemC").textContent = `${sped.total_c100_mod65.toLocaleString("pt-BR")} NFC-e (de ${sped.total_c100.toLocaleString("pt-BR")} C100)`;
-      el("spLinhasTam").textContent = `${sped.total_linhas.toLocaleString("pt-BR")} linhas • ${sped.tamanho_mb} MB • ${sped.qtd_1601} reg. 1601`;
+      el("spRegraData").textContent = `Aceita NF-e (55) e NFC-e (65) com emissão anterior a ${sped.dt_ini_br}`;
+      const m55 = (sped.total_c100_mod55 ?? 0).toLocaleString("pt-BR");
+      const m65 = (sped.total_c100_mod65 ?? 0).toLocaleString("pt-BR");
+      el("spContagemC").textContent = `${m55} NF-e (55) • ${m65} NFC-e (65)`;
+      el("spLinhasTam").textContent = `${sped.total_linhas.toLocaleString("pt-BR")} linhas • ${sped.total_0150 ?? 0} part. 0150 • ${sped.qtd_1601} reg. 1601`;
       el("spApuracao").textContent = `Recolher: ${sped.vl_icms_recolher_fmt} | Credor: ${sped.vl_sld_credor_fmt}`;
       el("spDebEspAtual").textContent = `DEB_ESP atual (Campo 15): ${sped.deb_esp_atual_fmt}`;
       el("spedSummary").hidden = false;
@@ -1025,8 +1035,12 @@
       const filtered = q
         ? notasAceitasAll.filter(
             (n) =>
+              (n.cod_mod || "").toLowerCase().includes(q) ||
               n.num_doc.toLowerCase().includes(q) ||
               n.ser.toLowerCase().includes(q) ||
+              (n.cod_part || "").toLowerCase().includes(q) ||
+              (n.dest_nome || "").toLowerCase().includes(q) ||
+              (n.dest_doc_fmt || "").toLowerCase().includes(q) ||
               n.chv_nfe.toLowerCase().includes(q) ||
               n.dt_doc_br.toLowerCase().includes(q) ||
               n.arquivo_origem.toLowerCase().includes(q)
@@ -1046,19 +1060,40 @@
 
       const tbody = el("tbodyAceitas");
       if (!slice.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma NFC-e extemporânea válida para exibir.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma NF-e / NFC-e extemporânea válida para exibir.</td></tr>`;
         return;
       }
 
       const rowsHtml = [];
       for (const n of slice) {
         const isOpen = expandedPreviewKeys.has(n.chv_nfe);
+        const modBadge =
+          n.cod_mod === "55"
+            ? `<span class="tag tag-mod55" title="NF-e Modelo 55">55</span>`
+            : `<span class="tag tag-ok" title="NFC-e Modelo 65">65</span>`;
+
+        let partHtml = `<span style="color:var(--text-muted);font-size:12px;">— (NFC-e)</span>`;
+        if (n.cod_mod === "55") {
+          const badge0150 = n.novo_0150
+            ? `<span class="tag tag-mod55" title="Será cadastrado automaticamente no Registro 0150">+0150 #${escapeHtml(n.cod_part)}</span>`
+            : `<span class="tag tag-neutral" title="Participante já existente no Registro 0150">0150 #${escapeHtml(n.cod_part)}</span>`;
+          partHtml = `
+            <div style="display:flex;flex-direction:column;gap:2px;max-inline-size:220px;">
+              <div>${badge0150}</div>
+              <div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(n.dest_nome)} (${escapeHtml(n.dest_doc_fmt)})">
+                ${escapeHtml(n.dest_nome)}
+              </div>
+            </div>
+          `;
+        }
+
         rowsHtml.push(`
           <tr>
+            <td>${modBadge}</td>
             <td>${escapeHtml(n.dt_doc_br)}</td>
             <td><span class="tag tag-ok">${escapeHtml(n.mes_ref_br)}</span></td>
-            <td class="mono">${escapeHtml(n.ser)}</td>
-            <td class="mono"><strong>${escapeHtml(n.num_doc)}</strong></td>
+            <td class="mono">${escapeHtml(n.ser)} / <strong>${escapeHtml(n.num_doc)}</strong></td>
+            <td>${partHtml}</td>
             <td class="mono" title="${escapeHtml(n.arquivo_origem)}">${escapeHtml(n.chv_nfe)}</td>
             <td class="num">${n.qtd_itens} / ${n.qtd_c190}</td>
             <td class="num">${escapeHtml(n.vl_doc_fmt)}</td>
@@ -1066,7 +1101,7 @@
             <td class="num"><strong>${escapeHtml(n.vl_icms_fmt)}</strong></td>
             <td>
               <button type="button" class="btn-secondary" style="padding:3px 8px;font-size:12px;" data-preview-key="${escapeHtml(n.chv_nfe)}">
-                ${isOpen ? "Ocultar" : "Ver |C100|"}
+                ${isOpen ? "Ocultar" : "Ver |SPED|"}
               </button>
             </td>
           </tr>
@@ -1074,9 +1109,10 @@
         if (isOpen) {
           rowsHtml.push(`
             <tr>
-              <td colspan="10" style="background:#f8fafc;">
+              <td colspan="11" style="background:#f8fafc;">
                 <div style="font-size:12px;color:var(--text-muted);margin-block-end:4px;">
                   Arquivo: <strong>${escapeHtml(n.arquivo_origem)}</strong>
+                  ${n.cod_mod === "55" ? ` &bull; Destinatário: <strong>${escapeHtml(n.dest_nome)}</strong> (${escapeHtml(n.dest_doc_fmt)}) &bull; COD_PART: <code>${escapeHtml(n.cod_part)}</code> (${n.novo_0150 ? "novo registro |0150| a inserir no Bloco 0" : "já cadastrado no |0150| do SPED"})` : ""}
                 </div>
                 <div class="code-preview">${escapeHtml(n.preview_sped.join("\n"))}</div>
               </td>
@@ -1125,7 +1161,10 @@
         evento: ["Evento / Inutilização", "tag-neutral"],
         cancelada: ["Cancelada / Não Autoriz.", "tag-err"],
         outro_cnpj: ["Outro CNPJ", "tag-err"],
-        modelo: ["Outro Modelo (!= 65)", "tag-warn"],
+        cfop_5929: ["CFOP 5929/6929 (Cupom)", "tag-warn"],
+        tributo_especial: ["ST / IPI / DIFAL / Compl.", "tag-warn"],
+        operacao_entrada: ["NF-e Entrada (tpNF=0)", "tag-warn"],
+        modelo: ["Outro Modelo (!= 55/65)", "tag-warn"],
         erro: ["Erro XML / Validação", "tag-err"],
       };
       const [label, cls] = map[cat] || [cat, "tag-warn"];
@@ -1140,6 +1179,7 @@
               r.arquivo_origem.toLowerCase().includes(q) ||
               r.motivo.toLowerCase().includes(q) ||
               r.categoria.toLowerCase().includes(q) ||
+              (r.cod_mod || "").toLowerCase().includes(q) ||
               (r.chv_nfe || "").toLowerCase().includes(q)
           )
         : notasRejeitadasAll;
@@ -1158,14 +1198,18 @@
 
       tbody.innerHTML = cap
         .map(
-          (r) => `
+          (r) => {
+            const modTag = r.cod_mod ? `<span class="tag tag-neutral" style="margin-inline-end:4px;">Mod.${escapeHtml(r.cod_mod)}</span>` : "";
+            const serNum = r.ser || r.num_doc ? `${escapeHtml(r.ser)} / ${escapeHtml(r.num_doc)}` : "—";
+            return `
           <tr>
             <td>${badgeCategoria(r.categoria)}</td>
             <td class="mono">${escapeHtml(r.arquivo_origem)}</td>
-            <td class="mono">${r.ser || r.num_doc ? `${escapeHtml(r.ser)} / ${escapeHtml(r.num_doc)}` : "—"}</td>
+            <td class="mono">${modTag}${serNum}</td>
             <td>${escapeHtml(r.dt_doc_br || "—")}</td>
             <td>${escapeHtml(r.motivo)}</td>
-          </tr>`
+          </tr>`;
+          }
         )
         .join("");
     }
@@ -1184,10 +1228,16 @@
       const tbody = el("tbodyE116Config");
       tbody.innerHTML = comIcms
         .map(
-          (c) => `
+          (c) => {
+            const detMod = [];
+            if (c.qtd_mod55) detMod.push(`${c.qtd_mod55}x55`);
+            if (c.qtd_mod65) detMod.push(`${c.qtd_mod65}x65`);
+            const qtdStr = detMod.length > 1 ? `${c.qtd_notas} (${detMod.join(", ")})` : `${c.qtd_notas}`;
+            const txtSug = c.txt_compl_sugerido || `ICMS EXTEMPORANEO NF-E/NFC-E REF ${c.mes_ref_br}`;
+            return `
           <tr data-mes-ref="${escapeHtml(c.mes_ref)}">
             <td class="mono"><strong>${escapeHtml(c.mes_ref_br)}</strong> (<code>${escapeHtml(c.mes_ref)}</code>)</td>
-            <td class="num">${c.qtd_notas}</td>
+            <td class="num">${escapeHtml(qtdStr)}</td>
             <td class="num">${escapeHtml(c.vl_doc_fmt)}</td>
             <td class="num"><strong>${escapeHtml(c.vl_icms_fmt)}</strong></td>
             <td>
@@ -1203,9 +1253,10 @@
               <input type="text" class="cfg-cod-rec mono" list="listaCodRecRO" value="1662" style="inline-size:105px;" aria-label="Código de receita estadual ${escapeHtml(c.mes_ref_br)}" />
             </td>
             <td>
-              <input type="text" class="cfg-txt-compl" value="ICMS EXTEMPORANEO NFC-E REF ${escapeHtml(c.mes_ref_br)}" style="inline-size:100%;min-inline-size:220px;" aria-label="Descrição complementar ${escapeHtml(c.mes_ref_br)}" />
+              <input type="text" class="cfg-txt-compl" value="${escapeHtml(txtSug)}" style="inline-size:100%;min-inline-size:220px;" aria-label="Descrição complementar ${escapeHtml(c.mes_ref_br)}" />
             </td>
-          </tr>`
+          </tr>`;
+          }
         )
         .join("");
     }
@@ -1234,7 +1285,12 @@
       srcBox.hidden = partesFonte.length === 0;
 
       el("kpiAceitas").textContent = resumo.qtd_aceitas.toLocaleString("pt-BR");
-      el("kpiC190").textContent = `${resumo.qtd_c190_gerados.toLocaleString("pt-BR")} registros C190 gerados`;
+      const kpiSubParts = [];
+      if (resumo.qtd_mod55) kpiSubParts.push(`${resumo.qtd_mod55} NF-e (55)`);
+      if (resumo.qtd_mod65) kpiSubParts.push(`${resumo.qtd_mod65} NFC-e (65)`);
+      kpiSubParts.push(`${resumo.qtd_c190_gerados.toLocaleString("pt-BR")} C190`);
+      if (resumo.qtd_novos_0150) kpiSubParts.push(`+${resumo.qtd_novos_0150} novo(s) 0150`);
+      el("kpiC190").textContent = kpiSubParts.join(" • ");
       el("kpiVlDoc").textContent = resumo.tot_vl_doc_fmt;
       el("kpiVlBc").textContent = `BC ICMS: ${resumo.tot_vl_bc_fmt}`;
       el("kpiVlIcms").textContent = resumo.tot_vl_icms_fmt;
@@ -1246,6 +1302,10 @@
       if (cr.duplicada_sped) detParts.push(`${cr.duplicada_sped} já no SPED`);
       if (cr.periodo_atual) detParts.push(`${cr.periodo_atual} período atual`);
       if (cr.outro_cnpj) detParts.push(`${cr.outro_cnpj} outro CNPJ`);
+      if (cr.cfop_5929) detParts.push(`${cr.cfop_5929} CFOP 5929/6929`);
+      if (cr.tributo_especial) detParts.push(`${cr.tributo_especial} ST/IPI/DIFAL`);
+      if (cr.operacao_entrada) detParts.push(`${cr.operacao_entrada} entrada`);
+      if (cr.modelo) detParts.push(`${cr.modelo} outro mod.`);
       if (cr.cancelada) detParts.push(`${cr.cancelada} canceladas`);
       if (cr.evento) detParts.push(`${cr.evento} eventos`);
       if (cr.erro) detParts.push(`${cr.erro} inválidos`);
@@ -1554,6 +1614,12 @@
             .map((a) => `<li style="margin-block-start:4px;">${escapeHtml(a)}</li>`)
             .join("");
 
+          const resumoMods = [];
+          if (r.qtd_mod55_injetadas) resumoMods.push(`${r.qtd_mod55_injetadas} Mod. 55`);
+          if (r.qtd_mod65_injetadas) resumoMods.push(`${r.qtd_mod65_injetadas} Mod. 65`);
+          const detalheMods = resumoMods.length ? `${resumoMods.join(" + ")}, Sit. 01` : "Sit. 01";
+          const info0150 = r.qtd_0150_injetados ? `+${r.qtd_0150_injetados} registros <code>0150</code> &bull; ` : "";
+
           const box = el("generationResult");
           box.className = "alert alert-success";
           box.innerHTML = `
@@ -1565,7 +1631,7 @@
             </div>
             <div style="margin-block-start:6px;">
               <strong>Resumo da injeção:</strong>
-              +${r.qtd_notas_injetadas} registros <code>C100</code> (Mod. 65, Sit. 01) &bull;
+              ${info0150}+${r.qtd_notas_injetadas} registros <code>C100</code> (${detalheMods}) &bull;
               +${r.qtd_c190_injetados} registros <code>C190</code> &bull;
               +${r.qtd_e116_injetados} registros <code>E116</code> &bull;
               <code>DEB_ESP</code>: ${escapeHtml(r.deb_esp_antes_fmt)} &rarr; <strong>${escapeHtml(r.deb_esp_depois_fmt)}</strong> &bull;

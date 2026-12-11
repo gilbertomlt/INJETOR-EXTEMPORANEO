@@ -4,8 +4,17 @@
 *.txt
 *.xml
 *.zip
+*.rar
+*.7z
 *.pdf
+*.xlsx
+*.xls
+*.csv
 xmls_teste_exemplo/
+TIPOS MODELO 55/
+Loja_*/
+SPEDS*/
+XMLS*/
 
 # Python / Sistema Operacional
 __pycache__/

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Servidor Web local para injeção de NFC-e (Modelo 65) extemporâneas (COD_SIT = 01)
-no SPED EFD ICMS/IPI.
+Servidor Web local para injeção de NF-e (Modelo 55) e NFC-e (Modelo 65) de saída
+extemporâneas (COD_SIT = 01) no SPED EFD ICMS/IPI.
 
 Executa 100% localmente (127.0.0.1) sem enviar dados fiscais para a internet
 e utiliza os diálogos nativos do próprio navegador em primeiro plano (sem janelas
@@ -334,7 +334,7 @@ class SpedInjectorHTTPHandler(BaseHTTPRequestHandler):
                     if STATE.sped is None:
                         raise ValueError("Arquivo SPED não carregado.")
                     if STATE.ultima_analise is None or not STATE.ultima_analise.get("aceitas_objs"):
-                        raise ValueError("Nenhuma NFC-e extemporânea válida carregada para injeção.")
+                        raise ValueError("Nenhuma NF-e / NFC-e extemporânea válida carregada para injeção.")
                     resultado = injetar_extemporaneas_no_sped(
                         sped=STATE.sped,
                         notas=STATE.ultima_analise["aceitas_objs"],
@@ -374,11 +374,11 @@ def iniciar_servidor(host: str = "127.0.0.1", port: int = 8765, abrir_navegador:
 
     server = ThreadingHTTPServer((host, port), SpedInjectorHTTPHandler)
     url = f"http://{host}:{port}"
-    print("=" * 68)
-    print("  INJETOR DE NFC-e EXTEMPORANEA (COD_SIT=01) - SPED EFD ICMS/IPI")
+    print("=" * 72)
+    print("  INJETOR DE NF-e (55) E NFC-e (65) EXTEMPORANEA (COD_SIT=01) - SPED EFD")
     print(f"  Painel local ativo em: {url}")
     print("  Pressione Ctrl+C nesta janela para encerrar quando terminar.")
-    print("=" * 68)
+    print("=" * 72)
     sys.stdout.flush()
 
     if abrir_navegador:
